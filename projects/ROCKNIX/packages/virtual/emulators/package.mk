@@ -51,6 +51,8 @@ case "${DEVICE}" in
   RK3566|RK3576)
     [ "${ENABLE_32BIT}" == "true" ] && EMUS_32BIT="box86 desmume-lr gpsp-lr pcsx_rearmed-lr"
     PKG_DEPENDS_TARGET+=" common-shaders glsl-shaders"
+    # The pinned upstream ARM64 AppImage is missing; keep libretro DuckStation.
+    PKG_EMUS=${PKG_EMUS/duckstation-sa/}
     PKG_EMUS+=" aethersx2-sa armsx2-sa azahar-sa dolphin-sa drastic-sa mednafen melonds-sa vita3k-sa"
     LIBRETRO_CORES+=" dolphin-lr uae4arm-lr"
     ;;
