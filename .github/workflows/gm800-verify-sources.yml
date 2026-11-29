@@ -1,0 +1,22 @@
+name: Verify GM800 build sources
+on: workflow_dispatch
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify GNU mirror
+        run: |
+          curl -fL --retry 3 https://mirrors.kernel.org/gnu/glibc/glibc-2.41.tar.xz -o /tmp/glibc.tar.xz
+          echo 'a5a26b22f545d6b7d7b3dd828e11e428f24f4fac43c934fb071b6a7d0828e901  /tmp/glibc.tar.xz' | sha256sum -c -
+      - name: Verify MAME archive against git tree
+        run: |
+          curl -fL --retry 3 https://github.com/libretro/mame/archive/24cffe763621b164fc10be2ae3660f140be25182.tar.gz -o /tmp/mame.tar.gz
+          sha256sum /tmp/mame.tar.gz
+          mkdir /tmp/mame
+          tar xzf /tmp/mame.tar.gz -C /tmp/mame --strip-components=1
+          cd /tmp/mame
+          git init -q
+          git add -f -A
+          actual=$(git write-tree)
+          echo Archive git tree $actual
+          test $actual = dcdaebb0cd631d578ccab2193214f9f02c0e455f
